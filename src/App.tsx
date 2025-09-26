@@ -1,34 +1,41 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import { IncrementButton } from './components/IncrementButton'
+import { SayHello } from './components/SayHello'
+import { getName } from './utils'
 
 function App() {
   const [count, setCount] = useState(0)
+  const name = getName()
+
+  const increment = () => setCount((count) => count + 1)
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
+    <div className="app">
+      <header className="app-header">
+        <h1 className="app-title">
+          React Compiler Talk
+        </h1>
+        <p className="app-subtitle">
+          Exploring React's optimization features
         </p>
+      </header>
+
+      <section className="counter-section">
+        <div className="counter-display">
+          Count: <span className="counter-number">{count}</span>
+        </div>
+      </section>
+
+      <div className="components-grid">
+        <div className="component-card">
+          <IncrementButton onIncrement={increment} />
+        </div>
+        <div className="component-card">
+          <SayHello name={name} />
+        </div>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div>
   )
 }
 
