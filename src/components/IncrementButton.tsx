@@ -1,12 +1,11 @@
 
-import { memo } from 'react';
 import './IncrementButton.css';
 
 interface IncrementButtonProps {
   onIncrement: () => void;
 }
 
-export const IncrementButton = memo(({ onIncrement }: IncrementButtonProps) => {
+export const IncrementButton = ({ onIncrement }: IncrementButtonProps) => {
   return (
     <div className="increment-button-container">
       <h3 className="component-title">Counter Control</h3>
@@ -20,4 +19,4 @@ export const IncrementButton = memo(({ onIncrement }: IncrementButtonProps) => {
       </button>
     </div>
   );
-})
+}

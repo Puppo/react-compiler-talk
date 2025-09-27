@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 import { IncrementButton } from './components/IncrementButton'
 import { ProductList } from './components/ProductList'
@@ -9,12 +9,12 @@ function App() {
   const [countObject, setCountObject] = useState<{ count: number }>({ count: 0 })
   const [products] = useState(() => generateProducts(1_000_000))
   const [filter, setFilter] = useState('')
-  const name = useMemo(getName, [])
+  const name = getName()
 
-  const increment = useCallback(() => setCountObject((prev) => ({
+  const increment = () => setCountObject((prev) => ({
     ...prev,
     count: prev.count + 1
-  })), [setCountObject])
+  }))
 
   return (
     <div className="app">

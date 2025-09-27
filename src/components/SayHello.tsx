@@ -1,5 +1,4 @@
 
-import { memo } from 'react';
 import './SayHello.css';
 
 interface SayHelloProps {
@@ -7,7 +6,7 @@ interface SayHelloProps {
 }
 
 
-export const SayHello = memo(({ name }: SayHelloProps) => {
+export const SayHello = ({ name }: SayHelloProps) => {
   return (
     <div className="say-hello-container">
       <h3 className="component-title">Welcome Message</h3>
@@ -27,4 +26,4 @@ export const SayHello = memo(({ name }: SayHelloProps) => {
       </div>
     </div>
   );
-})
+}
