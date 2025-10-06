@@ -5,10 +5,13 @@ import { SayHello } from './components/SayHello'
 import { getName } from './utils'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [countObject, setCountObject] = useState<{ count: number }>({ count: 0 })
   const name = getName()
 
-  const increment = () => setCount((count) => count + 1)
+  const increment = () => setCountObject((prev) => ({
+    ...prev,
+    count: prev.count + 1
+  }))
 
   return (
     <div className="app">
@@ -23,7 +26,7 @@ function App() {
 
       <section className="counter-section">
         <div className="counter-display">
-          Count: <span className="counter-number">{count}</span>
+          Count: <span className="counter-number">{countObject.count}</span>
         </div>
       </section>
 
