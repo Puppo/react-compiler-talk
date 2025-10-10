@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import './App.css'
 import { IncrementButton } from './components/IncrementButton'
+import { ProductList } from './components/ProductList'
 import { SayHello } from './components/SayHello'
-import { getName } from './utils'
+import { generateProducts, getName } from './utils'
 
 function App() {
   const [countObject, setCountObject] = useState<{ count: number }>({ count: 0 })
+  const [products] = useState(() => generateProducts(1_000_000))
+  const [filter, setFilter] = useState('')
   const name = getName()
 
   const increment = () => setCountObject((prev) => ({
@@ -32,12 +35,25 @@ function App() {
 
       <div className="components-grid">
         <div className="component-card">
-          <IncrementButton onIncrement={increment} />
-        </div>
-        <div className="component-card">
           <SayHello name={name} />
         </div>
+        <div className="component-card">
+          <IncrementButton onIncrement={increment} />
+        </div>
       </div>
+
+      <section className="product-section">
+        <div className="filter-container">
+          <input
+            type="text"
+            placeholder="Filter products by name or category..."
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            className="filter-input"
+          />
+        </div>
+        <ProductList products={products} filter={filter} />
+      </section>
     </div>
   )
 }

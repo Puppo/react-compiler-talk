@@ -194,6 +194,37 @@
   }
 }
 
+.product-section {
+  margin-top: var(--spacing-lg);
+  width: 100%;
+}
+
+.filter-container {
+  margin-bottom: var(--spacing-md);
+}
+
+.filter-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.filter-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
 /* Animation for page load */
 @keyframes fadeInUp {
   from {
