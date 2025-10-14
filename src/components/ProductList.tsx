@@ -1,4 +1,3 @@
-import { memo, useMemo } from 'react'
 import './ProductList.css'
 
 interface Product {
@@ -13,18 +12,13 @@ interface ProductListProps {
   filter?: string
 }
 
-export const ProductList = memo(({ products, filter = '' }: ProductListProps) => {
-  const {filteredProducts, total} = useMemo(() => {
-    const filterToLower = filter.toLowerCase();
-    const filteredProducts = !filter ? products  : products.filter(product =>
-      product.name.toLowerCase().includes(filterToLower) ||
-      product.category.toLowerCase().includes(filterToLower)
-    )
-    return {
-      filteredProducts,
-      total: filteredProducts.reduce((sum, product) => sum + product.price, 0)
-    }
-  }, [filter, products])
+export const ProductList = ({ products, filter = '' }: ProductListProps) => {
+  const filterToLower = filter.toLowerCase();
+  const filteredProducts = !filter ? products  : products.filter(product =>
+    product.name.toLowerCase().includes(filterToLower) ||
+    product.category.toLowerCase().includes(filterToLower)
+  )
+  const total = filteredProducts.reduce((sum, product) => sum + product.price, 0)
 
   return (
     <div className="product-list">
@@ -59,4 +53,4 @@ export const ProductList = memo(({ products, filter = '' }: ProductListProps) =>
       </div>
     </div>
   )
-})
+}
