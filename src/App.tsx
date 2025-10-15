@@ -6,6 +6,7 @@ import { SayHello } from './components/SayHello'
 import { generateProducts, getName } from './utils'
 
 function App() {
+  // 'use memo'
   const [countObject, setCountObject] = useState<{ count: number }>({ count: 0 })
   const [products] = useState(() => generateProducts(1_000_000))
   const [filter, setFilter] = useState('')

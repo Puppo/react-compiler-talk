@@ -6,7 +6,18 @@ export default defineConfig({
   plugins: [
     react({
       babel: {
-        plugins: [['babel-plugin-react-compiler']],
+        plugins: [
+          // ['babel-plugin-react-compiler', {
+          //   compilationMode: 'annotation',
+          // }]
+        ],
+        overrides: [
+          {
+            test: './src/components/ProductList.tsx',
+            // test: './src/components/*.tsx',
+            plugins: ['babel-plugin-react-compiler'],
+          }
+        ]
       },
     }),
   ],

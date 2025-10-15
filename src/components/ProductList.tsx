@@ -13,6 +13,7 @@ interface ProductListProps {
 }
 
 export const ProductList = ({ products, filter = '' }: ProductListProps) => {
+  // 'use memo'
   const filterToLower = filter.toLowerCase();
   const filteredProducts = !filter ? products  : products.filter(product =>
     product.name.toLowerCase().includes(filterToLower) ||
